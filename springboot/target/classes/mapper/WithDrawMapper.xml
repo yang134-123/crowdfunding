@@ -1,0 +1,74 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.WithDrawMapper">
+
+    <select id="selectAll" resultType="com.example.entity.WithDraw">
+        select with_draw.*, project.name as projectName from `with_draw`
+        left join project on with_draw.project_id = project.id
+        left join user on with_draw.user_id = user.id
+        <where>
+            <if test="time != null"> and with_draw.time like concat('%', #{time}, '%')</if>
+            <if test="projectName != null"> and project.name like concat('%', #{projectName}, '%')</if>
+            <if test="userId != null"> and with_draw.user_id = #{userId}</if>
+        </where>
+        order by with_draw.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `with_draw`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.WithDraw" useGeneratedKeys="true">
+        insert into `with_draw`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="type != null">type,</if>
+            <if test="cardNo != null">card_no,</if>
+            <if test="money != null">money,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="time != null">time,</if>
+            <if test="projectId != null">project_id,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="type != null">#{type},</if>
+            <if test="cardNo != null">#{cardNo},</if>
+            <if test="money != null">#{money},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="time != null">#{time},</if>
+            <if test="projectId != null">#{projectId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.WithDraw">
+        update `with_draw`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="type != null">
+                type = #{type},
+            </if>
+            <if test="cardNo != null">
+                card_no = #{cardNo},
+            </if>
+            <if test="money != null">
+                money = #{money},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="projectId != null">
+                project_id = #{projectId},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

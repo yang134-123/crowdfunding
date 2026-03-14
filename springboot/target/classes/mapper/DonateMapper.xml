@@ -1,0 +1,82 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.DonateMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Donate">
+        select donate.*, user.name as userName from `donate`
+        left join user on donate.user_id = user.id
+        <where>
+            <if test="userName != null"> and user.name like concat('%', #{userName}, '%')</if>
+            <if test="userId != null"> and donate.user_id = #{userId}</if>
+        </where>
+        order by donate.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `donate`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Donate" useGeneratedKeys="true">
+        insert into `donate`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="fid != null">fid,</if>
+            <if test="type != null">type,</if>
+            <if test="money != null">money,</if>
+            <if test="blessing != null">blessing,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="time != null">time,</if>
+            <if test="payType != null">pay_type,</if>
+            <if test="payAccount != null">pay_account,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="fid != null">#{fid},</if>
+            <if test="type != null">#{type},</if>
+            <if test="money != null">#{money},</if>
+            <if test="blessing != null">#{blessing},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="time != null">#{time},</if>
+            <if test="payType != null">#{payType},</if>
+            <if test="payAccount != null">#{payAccount},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Donate">
+        update `donate`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="fid != null">
+                fid = #{fid},
+            </if>
+            <if test="type != null">
+                type = #{type},
+            </if>
+            <if test="money != null">
+                money = #{money},
+            </if>
+            <if test="blessing != null">
+                blessing = #{blessing},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="payType != null">
+                pay_type = #{payType},
+            </if>
+            <if test="payAccount != null">
+                pay_account = #{payAccount},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

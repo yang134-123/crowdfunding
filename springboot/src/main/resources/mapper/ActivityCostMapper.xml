@@ -1,0 +1,71 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ActivityCostMapper">
+
+    <select id="selectAll" resultType="com.example.entity.ActivityCost">
+        select activity_cost.*, activity.name as activityName from `activity_cost`
+        left join activity on activity_cost.activity_id = activity.id
+        <where>
+            <if test="activityName != null"> and activity.name like concat('%', #{activityName}, '%')</if>
+        </where>
+        order by activity_cost.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `activity_cost`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.ActivityCost" useGeneratedKeys="true">
+        insert into `activity_cost`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="content != null">content,</if>
+            <if test="money != null">money,</if>
+            <if test="time != null">time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="activityId != null">activity_id,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="content != null">#{content},</if>
+            <if test="money != null">#{money},</if>
+            <if test="time != null">#{time},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="activityId != null">#{activityId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.ActivityCost">
+        update `activity_cost`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="money != null">
+                money = #{money},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="remark != null">
+                remark = #{remark},
+            </if>
+            <if test="activityId != null">
+                activity_id = #{activityId},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>
